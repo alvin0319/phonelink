@@ -50,7 +50,7 @@ jobs:
             pkg-config qt6-base-dev qt6-declarative-dev qt6-webengine-dev libpulse-dev libsbc-dev \
             libfuse3-dev libdbus-1-dev
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.TAG }}
 
@@ -93,7 +93,7 @@ jobs:
           cargo generate-rpm -o ../../dist/
 
       - if: env.TAG != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: linux
           path: dist/*
@@ -106,7 +106,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: linux
           path: dist
@@ -127,7 +127,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.TAG }}
 
@@ -160,16 +160,16 @@ jobs:
           ls packages
 
       - id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Build the repositories
         env:
           PAGES_URL: ${{ steps.pages.outputs.base_url }}
         run: gui/linux/packaging/repo/make-repos.sh packages site "$SIGNING_KEY_FINGERPRINT"
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
