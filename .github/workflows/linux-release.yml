@@ -121,11 +121,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      pages: read
     steps:
       - uses: actions/checkout@v7
         with:
@@ -171,5 +167,18 @@ jobs:
         with:
           path: site
 
+  # Its own job: deploy-pages can miss an artifact uploaded a moment earlier in the same job
+  # (https://github.com/actions/deploy-pages/issues/451), and a deploy re-run on its own then reuses the
+  # artifact instead of uploading a second one under the same name.
+  pages:
+    needs: repositories
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v5
