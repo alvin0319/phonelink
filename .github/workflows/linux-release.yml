@@ -141,9 +141,12 @@ jobs:
           done
           ls packages
 
+      - id: pages
+        uses: actions/configure-pages@v5
+
       - name: Build the repositories
         env:
-          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
         run: gui/linux/packaging/repo/make-repos.sh packages site "$SIGNING_KEY_FINGERPRINT"
 
       - uses: actions/upload-pages-artifact@v3
